@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:8
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+  app:
+    build: .
+    ports: ["3000:3000"]
+    depends_on: [mongo]
+    restart: on-failure
+    environment:
+      MONGO_URL: mongodb://mongo:27017/tomato
+      JWT_SECRET: local-compose-secret
+      EVAL_ENABLED: "true"
+      ADMIN_EMAIL: admin@tomato.local
+      ADMIN_PASSWORD: change-me-123
+volumes:
+  mongo-data:
